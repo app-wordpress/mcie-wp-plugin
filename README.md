@@ -4,7 +4,7 @@
 
 Les 22 extensions WordPress de l'intranet de formation [inframcie.fr](https://inframcie.fr), par Serge Martins.
 
-Ce dépôt est le sous-dépôt d'[App-WordPress](https://github.com/mcie-project/app-wordpress). Guide illustré : [PDF](docs/guide-app-wordpress.pdf).
+Ce dépôt est le sous-dépôt d'[App-WordPress](https://github.com/mcie-project/app-wordpress). Guides illustrés : [les extensions](docs/guide-app-wordpress.pdf) et [tous les dépôts MCIE](docs/guide-github-complet.pdf).
 
 ## Installation
 
@@ -74,8 +74,8 @@ Le site utilise aussi [WP Mail SMTP](https://fr.wordpress.org/plugins/wp-mail-sm
 | [`mcie-stats`](plugins/mcie-stats) | 1.1.2 | Visites en temps réel, provenance, appareils, recherches, erreurs 404 | [ZIP](zip/mcie-stats-1.1.2.zip) |
 | [`mcie-cache`](plugins/mcie-cache) | 1.2.2 | Cache du navigateur, compression, nettoyage | [ZIP](zip/mcie-cache-1.2.2.zip) |
 | [`mcie-secours-redirection`](plugins/mcie-secours-redirection) | 1.0.1 | Redirection vers un site de secours en cas de panne | [ZIP](zip/mcie-secours-redirection-1.0.1.zip) |
-| [`mcie-github`](plugins/mcie-github) | 1.6.1 | Bouton GitHub et article de présentation (propre à inframcie.fr) | [ZIP](zip/mcie-github-1.6.1.zip) |
-| [`mcie-guides-en-ligne`](plugins/mcie-guides-en-ligne) | 1.1.1 | Guides PDF et HTML publics (propre à inframcie.fr) | [ZIP](zip/mcie-guides-en-ligne-1.1.1.zip) |
+| [`mcie-github`](plugins/mcie-github) | 1.7.0 | Bouton GitHub et article de présentation (propre à inframcie.fr) | [ZIP](zip/mcie-github-1.7.0.zip) |
+| [`mcie-guides-en-ligne`](plugins/mcie-guides-en-ligne) | 1.2.0 | Guides PDF et HTML publics (propre à inframcie.fr) | [ZIP](zip/mcie-guides-en-ligne-1.2.0.zip) |
 | [`mcie-smportfolio-admin`](plugins/mcie-smportfolio-admin) | 1.2.0 | Connexion unique entre l’intranet et le portfolio (propre à inframcie.fr) | [ZIP](zip/mcie-smportfolio-admin-1.2.0.zip) |
 
 ## À savoir

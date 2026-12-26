@@ -1,15 +1,15 @@
 <?php
 /**
  * Plugin Name: MCIE Guides en ligne
- * Description: Met en ligne, sans connexion, les guides à partager sur LinkedIn : /guide-inframcie/, /guide-github-mcie/ et /guide-app-wordpress/ (liens cliquables, texte sélectionnable, PDF à télécharger).
- * Version:     1.1.1
+ * Description: Met en ligne, sans connexion, les guides à partager sur LinkedIn : /guide-inframcie/, /guide-github-mcie/, /guide-app-wordpress/ et /guide-github-complet/ (liens cliquables, texte sélectionnable, PDF à télécharger).
+ * Version:     1.2.0
  * Author:      Serge Martins - Martins CIE
  * License:     GPL-2.0-or-later
  * Requires PHP: 7.2
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'MCIE_GEL_VERSION', '1.1.1' );
+define( 'MCIE_GEL_VERSION', '1.2.0' );
 
 /** Seules ces adresses sont publiques : adresse => fichier, type. Rien d'autre n'est servi. */
 function mcie_gel_fichiers() {
@@ -20,6 +20,9 @@ function mcie_gel_fichiers() {
 		'guide-github-mcie'     => array( 'guide-github-mcie.html', 'text/html; charset=utf-8' ),
 		'guide-github-mcie.pdf' => array( 'guide-github-mcie.pdf', 'application/pdf' ),
 		'guide-github-mcie.jpg' => array( 'guide-github-mcie.jpg', 'image/jpeg' ),
+		'guide-github-complet'     => array( 'guide-github-complet.pdf', 'application/pdf' ),
+		'guide-github-complet.pdf' => array( 'guide-github-complet.pdf', 'application/pdf' ),
+		'guide-github-complet.jpg' => array( 'guide-github-complet.jpg', 'image/jpeg' ),
 		'guide-app-wordpress'     => array( 'guide-app-wordpress.pdf', 'application/pdf' ),
 		'guide-app-wordpress.pdf' => array( 'guide-app-wordpress.pdf', 'application/pdf' ),
 		'guide-app-wordpress.jpg' => array( 'guide-app-wordpress.jpg', 'image/jpeg' ),
@@ -60,7 +63,8 @@ add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), function ( $li
 	array_unshift( $liens,
 		'<a href="' . esc_url( home_url( '/guide-inframcie/' ) ) . '" target="_blank" rel="noopener">Guide inframcie.fr</a>',
 		'<a href="' . esc_url( home_url( '/guide-github-mcie/' ) ) . '" target="_blank" rel="noopener">Guide GitHub</a>',
-		'<a href="' . esc_url( home_url( '/guide-app-wordpress/' ) ) . '" target="_blank" rel="noopener">Guide App-WordPress</a>'
+		'<a href="' . esc_url( home_url( '/guide-app-wordpress/' ) ) . '" target="_blank" rel="noopener">Guide App-WordPress</a>',
+		'<a href="' . esc_url( home_url( '/guide-github-complet/' ) ) . '" target="_blank" rel="noopener">Guide GitHub complet</a>'
 	);
 	return $liens;
 } );
