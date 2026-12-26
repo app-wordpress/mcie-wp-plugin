@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MCIE GitHub
  * Description:       Ajoute un bouton GitHub dans l'en-tête d'inframcie.fr, connecté ou non, ajuste les boutons voisins, ajoute le lien GitHub en pied de page et dans les contenus qui parlent de GitHub, et crée l'article de présentation.
- * Version:           1.6.0
+ * Version:           1.6.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Serge Martins
@@ -257,7 +257,7 @@ function mcie_gh_projets() {
 	return array(
 		'WordPress'                     => array(
 			'mcie-project/app-wordpress' => array( 'App-WordPress', 'Le dépôt principal d’inframcie.fr côté WordPress, avec le script d’installation des extensions.' ),
-			'mcie-project/mcie-wp-plugin' => array( 'MCIE WP Plugin', 'Les extensions WordPress du site, chacune avec son ZIP : annuaire LDAP, assistance, Kanban, visioconférence, webmail, newsletter, statistiques.' ),
+			'app-wordpress/mcie-wp-plugin' => array( 'MCIE WP Plugin', 'Les extensions WordPress du site, chacune avec son ZIP : annuaire LDAP, assistance, Kanban, visioconférence, webmail, newsletter, statistiques.' ),
 		),
 		'Serveurs et applications pour Debian 13' => array(
 			'app-debian/mcie-server'      => array( 'MCIE Server', 'Le successeur de NethServer 7 sous Debian 13 : fichiers, domaine, pare-feu, VPN, sauvegardes et applications, administrés depuis un portail web.' ),
@@ -290,7 +290,7 @@ function mcie_gh_article_contenu() {
 		}
 		$liste .= "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">$groupe</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\">$li</ul>\n<!-- /wp:list -->\n\n";
 	}
-	return $p( 'Les projets de l’intranet ont leur compte GitHub officiel : <a href="' . $gh . '" target="_blank" rel="noopener">github.com/mcie-project</a>. Il est tenu par Serge Martins, créateur et administrateur d’inframcie.fr. Les applications pour Debian 13 sont regroupées dans l’organisation <a href="https://github.com/app-debian" target="_blank" rel="noopener">github.com/app-debian</a>.' )
+	return $p( 'Les projets de l’intranet ont leur compte GitHub officiel : <a href="' . $gh . '" target="_blank" rel="noopener">github.com/mcie-project</a>. Il est tenu par Serge Martins, créateur et administrateur d’inframcie.fr. Les applications pour Debian 13 sont regroupées dans l’organisation <a href="https://github.com/app-debian" target="_blank" rel="noopener">github.com/app-debian</a>, et les extensions WordPress dans <a href="https://github.com/app-wordpress" target="_blank" rel="noopener">github.com/app-wordpress</a>.' )
 		. $h( 'À quoi sert GitHub' )
 		. $p( 'GitHub est un site où l’on publie du code et où l’on suit ses évolutions. Chaque projet y a son dépôt : une page avec les fichiers, le mode d’emploi (README) et l’historique des versions.' )
 		. $h( 'Les projets à découvrir' )
@@ -330,16 +330,16 @@ function mcie_gh_article() {
 	);
 	if ( $id && ! is_wp_error( $id ) ) {
 		update_option( 'mcie_github_article', $id );
-		update_option( 'mcie_github_article_v', '1.6.0', false );
+		update_option( 'mcie_github_article_v', '1.6.1', false );
 	}
 }
 
-/** 1.6.0 : met à jour une fois la liste des dépôts dans l'article existant. L'ancien texte reste dans les révisions. */
+/** 1.6.1 : met à jour une fois la liste des dépôts dans l'article existant. L'ancien texte reste dans les révisions. */
 function mcie_gh_article_maj() {
-	if ( '1.6.0' === get_option( 'mcie_github_article_v' ) ) {
+	if ( '1.6.1' === get_option( 'mcie_github_article_v' ) ) {
 		return;
 	}
-	update_option( 'mcie_github_article_v', '1.6.0', false );
+	update_option( 'mcie_github_article_v', '1.6.1', false );
 	$a = get_post( (int) get_option( 'mcie_github_article' ) );
 	if ( ! $a || 'trash' === $a->post_status ) {
 		return;
