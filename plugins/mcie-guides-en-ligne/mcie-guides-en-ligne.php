@@ -2,14 +2,16 @@
 /**
  * Plugin Name: MCIE Guides en ligne
  * Description: Met en ligne, sans connexion, les guides à partager sur LinkedIn : /guide-inframcie/, /guide-github-mcie/, /guide-app-wordpress/ et /guide-github-complet/ (liens cliquables, texte sélectionnable, PDF à télécharger).
- * Version:     1.2.2
+ * Version:     1.3.0
  * Author:      Serge Martins - Martins CIE
  * License:     GPL-2.0-or-later
  * Requires PHP: 7.2
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'MCIE_GEL_VERSION', '1.2.2' );
+require_once __DIR__ . '/extensions.php';
+
+define( 'MCIE_GEL_VERSION', '1.3.0' );
 
 /** Seules ces adresses sont publiques : adresse => fichier, type. Rien d'autre n'est servi. */
 function mcie_gel_fichiers() {
@@ -38,6 +40,7 @@ function mcie_gel_servir() {
 	$base   = rtrim( (string) parse_url( get_option( 'home' ), PHP_URL_PATH ), '/' );
 	if ( '' !== $base && 0 === strpos( $chemin, $base . '/' ) ) { $chemin = substr( $chemin, strlen( $base ) ); }
 	$cle   = trim( $chemin, '/' );
+	mcie_gel_page_extension( $cle, $methode );
 	$liste = mcie_gel_fichiers();
 	if ( ! isset( $liste[ $cle ] ) ) { return; }
 	$fichier = __DIR__ . '/guides/' . $liste[ $cle ][0];
