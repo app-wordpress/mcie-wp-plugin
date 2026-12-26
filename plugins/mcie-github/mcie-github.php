@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MCIE GitHub
  * Description:       Ajoute un bouton GitHub dans l'en-tête d'inframcie.fr, connecté ou non, ajuste les boutons voisins, ajoute le lien GitHub en pied de page et dans les contenus qui parlent de GitHub, et crée l'article de présentation.
- * Version:           1.7.1
+ * Version:           1.7.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Serge Martins
@@ -43,7 +43,7 @@ function mcie_gh_bouton() {
  */
 function mcie_gh_inserer( $html ) {
 	$page = mcie_gh_encart( mcie_gh_accueil( mcie_gh_pied( mcie_gh_menu( mcie_gh_maison( mcie_gh_sans_visio( $html ) ) ) ) ) );
-	return mcie_gh_espaces( mcie_gh_nouveautes( $page ) );
+	return mcie_gh_nouveautes( mcie_gh_espaces( $page ) );
 }
 
 /** Page d'accueil : bouton à côté des boutons du haut de page (Essayer, Connexion, Voir les offres). */
@@ -256,9 +256,32 @@ function mcie_gh_page() {
 /** Projets présentés dans l'article : groupe => dépôt => [nom, texte]. */
 function mcie_gh_projets() {
 	return array(
-		'WordPress'                     => array(
-			'mcie-project/app-wordpress' => array( 'App-WordPress', 'Le dépôt principal d’inframcie.fr côté WordPress, avec le script d’installation des extensions.' ),
-			'app-wordpress/mcie-wp-plugin' => array( 'MCIE WP Plugin', 'Les extensions WordPress du site, chacune avec son ZIP : annuaire LDAP, assistance, Kanban, visioconférence, webmail, newsletter, statistiques.' ),
+		'Extensions WordPress : comptes et accès' => array(
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-ldap' => array( 'MCIE LDAP', 'Connexion à WordPress avec les comptes Active Directory ou LDAP Synology : création automatique des comptes, synchronisation et groupes convertis en rôles.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-acces-prive' => array( 'MCIE Accès privé', 'Site réservé aux inscrits, avec un essai gratuit de 15 jours sans carte bleue et un formulaire d’inscription.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-essai-lecture' => array( 'MCIE Essai lecture', 'Pendant l’essai, le site se consulte sans téléchargement : les boutons des PDF et des guides sont grisés.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-regles-acces' => array( 'MCIE Règles d’accès', 'Durée des comptes appliquée dans l’annuaire LDAP, avec un aperçu avant l’application.' ),
+		),
+		'Extensions WordPress : travail en équipe' => array(
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-assistance' => array( 'MCIE Assistance', 'Assistance par tickets dans le site : demandes et incidents, échanges avec les techniciens, niveaux 1 à 3 et notifications par e-mail.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-kanban' => array( 'MCIE Kanban', 'Gestion de projets en tableaux dans WordPress : colonnes avec limite de travail en cours, couloirs, sous-tâches, fichiers, calendrier et statistiques.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-visio' => array( 'MCIE Visio', 'Visioconférence intégrée au site : réunions immédiates, planifiées ou récurrentes, salle d’attente, invités externes et accès par groupes LDAP.' ),
+		),
+		'Extensions WordPress : e-mails' => array(
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-webmail' => array( 'MCIE Webmail', 'Webmail dans le site et administration d’un serveur Postfix et Dovecot : domaines, boîtes, alias et quotas.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-newsletter' => array( 'MCIE Newsletter', 'Newsletter avec double confirmation par e-mail, thèmes au choix, désinscription en un clic, envoi par lots et serveur SMTP.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-prospection' => array( 'MCIE Prospection', 'Campagnes d’e-mails vers des contacts et des établissements : import CSV, segments, message de test, envoi par lots et suivi.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-mailblock' => array( 'MCIE Mail Block', 'Blocage des messages indésirables des formulaires et des e-mails du site, par adresse IP, e-mail ou nom.' ),
+		),
+		'Extensions WordPress : cours, contenus et outils' => array(
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-devoirs' => array( 'MCIE Devoirs', 'Devoirs attribués à des élèves, des groupes ou des espaces de cours, dépôt des copies et notes.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-contenu' => array( 'MCIE Contenu', 'Structure des extensions qui portent les PDF et les schémas des articles, avec trois archives.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-guides-en-ligne' => array( 'MCIE Guides en ligne', 'Mise en ligne de guides à partager, lisibles sans connexion, avec liens cliquables et PDF.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-stats' => array( 'MCIE Stats', 'Statistiques du site : visites en temps réel, provenance, pays, appareils, téléchargements, recherches et pages introuvables.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-cache' => array( 'MCIE Cache', 'Cache du navigateur, compression et nettoyage en un clic, sans jamais garder les pages privées.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-secours-redirection' => array( 'MCIE Secours', 'Redirection des visiteurs vers un site de secours quand le site principal est en panne ou en maintenance.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-github' => array( 'MCIE GitHub', 'Bouton GitHub dans l’en-tête et le pied de page du site, et article de présentation des dépôts.' ),
+			'app-wordpress/mcie-wp-plugin/tree/main/plugins/mcie-smportfolio-admin' => array( 'MCIE SMPortfolio', 'Connexion unique entre l’intranet et ce portfolio, avec des liens signés à usage unique.' ),
 		),
 		'Serveurs et applications pour Debian 13' => array(
 			'app-debian/mcie-server'      => array( 'MCIE Server', 'Le successeur de NethServer 7 sous Debian 13 : fichiers, domaine, pare-feu, VPN, sauvegardes et applications, administrés depuis un portail web.' ),
@@ -291,11 +314,21 @@ function mcie_gh_article_contenu() {
 		}
 		$liste .= "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">$groupe</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\">$li</ul>\n<!-- /wp:list -->\n\n";
 	}
-	return $p( 'Les projets de l’intranet ont leur compte GitHub officiel : <a href="' . $gh . '" target="_blank" rel="noopener">github.com/mcie-project</a>. Il est tenu par Serge Martins, créateur et administrateur d’inframcie.fr. Les applications pour Debian 13 sont regroupées dans l’organisation <a href="https://github.com/app-debian" target="_blank" rel="noopener">github.com/app-debian</a>, et les extensions WordPress dans <a href="https://github.com/app-wordpress" target="_blank" rel="noopener">github.com/app-wordpress</a>.' )
+	$guide = esc_url( home_url( '/guide-github-complet/' ) );
+	return $p( '<em>Article mis à jour le 26 décembre 2026.</em>' )
+		. $p( 'Les projets de l’intranet ont leur compte GitHub officiel : <a href="' . $gh . '" target="_blank" rel="noopener">github.com/mcie-project</a>. Il est tenu par Serge Martins, créateur et administrateur d’inframcie.fr. On y trouve 19 extensions WordPress et 11 projets pour Debian 13, répartis dans deux organisations.' )
+		. $h( 'Ce qui change' )
+		. "<!-- wp:list -->\n<ul class=\"wp-block-list\">"
+		. "<!-- wp:list-item -->\n<li><strong><a href=\"https://github.com/app-wordpress\" target=\"_blank\" rel=\"noopener\">App-WordPress</a></strong> : les extensions WordPress du site sont désormais publiques, chacune avec son code et son ZIP.</li>\n<!-- /wp:list-item -->\n"
+		. "<!-- wp:list-item -->\n<li><strong><a href=\"https://github.com/app-debian\" target=\"_blank\" rel=\"noopener\">App-Debian</a></strong> : les serveurs, applications et serveurs de jeux pour Debian 13 sont regroupés dans leur propre organisation.</li>\n<!-- /wp:list-item -->\n"
+		. "<!-- wp:list-item -->\n<li><strong><a href=\"$guide\">MCIE sur GitHub : le guide complet</a></strong> : 22 pages en PDF, avec des liens cliquables, pour savoir à quoi sert chaque projet et comment l’installer.</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n"
 		. $h( 'À quoi sert GitHub' )
 		. $p( 'GitHub est un site où l’on publie du code et où l’on suit ses évolutions. Chaque projet y a son dépôt : une page avec les fichiers, le mode d’emploi (README) et l’historique des versions.' )
 		. $h( 'Les projets à découvrir' )
 		. $liste
+		. $h( 'Installer une extension WordPress' )
+		. $p( 'Téléchargez son fichier dans le <a href="https://github.com/app-wordpress/mcie-wp-plugin/tree/main/zip" target="_blank" rel="noopener">dossier zip</a> du dépôt. Dans WordPress, ouvrez Extensions, Ajouter, Téléverser une extension, puis cliquez sur Activer. Sur un serveur, le <a href="https://github.com/mcie-project/app-wordpress" target="_blank" rel="noopener">script d’installation</a> fait la même chose en une commande.' )
+		. $p( 'Les cours, guides et corrigés de l’intranet ne sont pas dans ces dépôts : ils restent réservés aux abonnés.' )
 		. $h( 'Comment s’en servir pour vos cours' )
 		. $p( 'En SISR, ces projets montrent comment assembler des services Linux réels : messagerie, annuaire, pare-feu, sauvegardes. En SLAM, vous pouvez lire le code des extensions WordPress du site, de portails web et de scripts, puis comparer avec vos propres travaux pratiques.' )
 		. $p( 'Pour commencer, ouvrez un dépôt, lisez son README, puis parcourez les fichiers. Le bouton « Code » permet de télécharger le projet. Faites vos essais sur une machine virtuelle, jamais sur un serveur en service.' )
@@ -323,7 +356,7 @@ function mcie_gh_article() {
 			'post_title'    => 'Le GitHub officiel de l’intranet est en ligne',
 			'post_name'     => 'github-officiel-intranet',
 			'post_content'  => mcie_gh_article_contenu(),
-			'post_excerpt'  => 'Messagerie, serveur, jeux : les projets de Serge Martins, créateur d’inframcie.fr, sont sur le compte GitHub mcie-project.',
+			'post_excerpt'  => '19 extensions WordPress et 11 projets pour Debian 13 : les projets de Serge Martins, créateur d’inframcie.fr, sont sur GitHub, avec un guide complet.',
 			'post_status'   => 'publish',
 			'post_author'   => $auteur ? $auteur->ID : get_current_user_id(),
 			'post_category' => $cat,
@@ -331,16 +364,16 @@ function mcie_gh_article() {
 	);
 	if ( $id && ! is_wp_error( $id ) ) {
 		update_option( 'mcie_github_article', $id );
-		update_option( 'mcie_github_article_v', '1.6.1', false );
+		update_option( 'mcie_github_article_v', '1.7.2', false );
 	}
 }
 
-/** 1.6.1 : met à jour une fois la liste des dépôts dans l'article existant. L'ancien texte reste dans les révisions. */
+/** 1.7.2 : met à jour une fois la liste des dépôts dans l'article existant. L'ancien texte reste dans les révisions. */
 function mcie_gh_article_maj() {
-	if ( '1.6.1' === get_option( 'mcie_github_article_v' ) ) {
+	if ( '1.7.2' === get_option( 'mcie_github_article_v' ) ) {
 		return;
 	}
-	update_option( 'mcie_github_article_v', '1.6.1', false );
+	update_option( 'mcie_github_article_v', '1.7.2', false );
 	$a = get_post( (int) get_option( 'mcie_github_article' ) );
 	if ( ! $a || 'trash' === $a->post_status ) {
 		return;
@@ -348,7 +381,7 @@ function mcie_gh_article_maj() {
 	wp_update_post( wp_slash( array(
 		'ID'           => $a->ID,
 		'post_content' => mcie_gh_article_contenu(),
-		'post_excerpt' => 'WordPress, serveurs, messagerie, jeux : les projets de Serge Martins, créateur d’inframcie.fr, sont sur GitHub.',
+		'post_excerpt' => '19 extensions WordPress et 11 projets pour Debian 13 : les projets de Serge Martins, créateur d’inframcie.fr, sont sur GitHub, avec un guide complet.',
 	) ) );
 }
 register_activation_hook( __FILE__, 'mcie_gh_article' );
