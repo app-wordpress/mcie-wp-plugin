@@ -1,0 +1,26 @@
+.mciea-badge,.mciea-prio{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;background:#f0f0f1;color:#50575e}
+.mciea-badge.s-nouveau{background:#e0ecff;color:#1d4ed8}.mciea-badge.s-en_cours{background:#fdf0d5;color:#92400e}
+.mciea-badge.s-attente{background:#f1e5ff;color:#6b21a8}.mciea-badge.s-resolu{background:#dcfce7;color:#166534}
+.mciea-prio.p-haute{background:#ffedd5;color:#9a3412}.mciea-prio.p-urgente{background:#fee2e2;color:#991b1b}
+.column-mciea_num{width:130px}.column-mciea_prio,.column-mciea_statut{width:150px}
+.mciea-admin-thread{margin:0 0 16px;padding:0;list-style:none}
+.mciea-admin-thread li{margin:0 0 10px;padding:10px 12px;border:1px solid #dcdcde;border-radius:6px;background:#fff}
+.mciea-admin-thread li.is-technicien{background:#f0f6fc}
+.mciea-admin-thread li.is-interne{border-style:dashed;background:#fcf9e8}
+.mciea-admin-thread li.is-systeme{border:0;background:none;padding:2px 0;color:#646970;font-style:italic}
+.mciea-admin-thread .mciea-h{color:#646970;font-size:12px;margin-bottom:4px}
+.mciea-admin-thread p{margin:0 0 6px}
+.mciea-dash{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 12px}.mciea-dash li{margin:0}
+
+/* Espace technicien */
+.mciea-cards{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.mciea-card{display:flex;flex-direction:column;min-width:140px;padding:12px 16px;background:#fff;border:1px solid #dcdcde;border-left:4px solid #2271b1;border-radius:4px;text-decoration:none;color:#1d2327}
+.mciea-card b{font-size:26px;line-height:1.1}.mciea-card span{color:#50575e;font-size:12px}
+.mciea-card:hover{border-color:#2271b1}.mciea-card.c-nouveau{border-left-color:#1d4ed8}.mciea-card.c-en_cours{border-left-color:#d97706}
+.mciea-card.c-attente{border-left-color:#7e22ce}.mciea-card.c-resolu{border-left-color:#16a34a}.mciea-card.c-warn,.mciea-card.c-urgent{border-left-color:#dc2626}
+.mciea-filtres{margin:0 0 12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mciea-ticket-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.mciea-box{background:#fff;border:1px solid #dcdcde;border-radius:4px;padding:4px 14px 10px;margin-bottom:14px}
+.mciea-box select{width:100%}
+@media(max-width:900px){.mciea-ticket-grid{grid-template-columns:1fr}}
+.mciea-demandeur{display:grid;gap:6px;max-width:520px}.mciea-demandeur>label{display:none}

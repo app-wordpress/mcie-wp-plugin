@@ -1,0 +1,58 @@
+/* MCIE Mail Block – administration */
+.mciemb-titre{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mciemb-titre .dashicons{font-size:30px;width:30px;height:30px;color:#2563eb}
+.mciemb-titre small{font-size:13px;color:#646970;font-weight:400}
+.mciemb-etat{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.mciemb-etat.on{background:#dcfce7;color:#166534}.mciemb-etat.test{background:#dbeafe;color:#1e40af}.mciemb-etat.off{background:#fee2e2;color:#991b1b}
+.mciemb .nav-tab-wrapper{margin-bottom:16px}
+.mciemb-cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 16px}
+.mciemb-carte{background:#fff;border:1px solid #dcdcde;border-radius:10px;padding:16px}
+.mciemb-carte b{display:block;font-size:28px;line-height:1.1;color:#1d2327}.mciemb-carte span{color:#646970}
+.mciemb-carte.test{border-color:#93c5fd;background:#eff6ff}
+.mciemb-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.mciemb-g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.mciemb-boite{background:#fff;border:1px solid #dcdcde;border-radius:10px;padding:16px 18px;margin:0 0 16px}
+.mciemb-boite h2{margin:0 0 10px;font-size:15px}
+.mciemb-large{grid-column:1/-1}
+.mciemb-histo{display:flex;align-items:flex-end;gap:4px;height:160px;padding-top:16px;border-bottom:1px solid #dcdcde}
+.mciemb-histo span{flex:1;height:var(--h);min-height:2px;background:linear-gradient(#60a5fa,#2563eb);border-radius:4px 4px 0 0;position:relative}
+.mciemb-histo i{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:10px;font-style:normal;color:#646970}
+.mciemb-barres{margin:0}.mciemb-barres li{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr auto auto;gap:8px;align-items:center;margin:0 0 6px}
+.mciemb-barres .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mciemb-barres .b{background:#f0f0f1;border-radius:99px;height:8px;overflow:hidden}.mciemb-barres .b i{display:block;height:100%;background:#2563eb}
+.mciemb-barres .n{font-weight:600}.mciemb-mini{font-size:12px}
+.mciemb-form label{font-weight:500}
+.mciemb-types{display:flex;flex-wrap:wrap;gap:6px}
+.mciemb-types label{border:1px solid #dcdcde;border-radius:99px;padding:6px 12px;cursor:pointer}
+.mciemb-types label:has(input:checked){border-color:#2563eb;background:#eff6ff;color:#1e40af}
+.mciemb-types input{margin:0 4px 0 0}
+.mciemb-canaux{border:1px solid #dcdcde;border-radius:8px;padding:8px 12px;margin:10px 0}
+.mciemb-canaux legend{font-weight:600;padding:0 4px}
+.mciemb-canaux label{display:inline-block;margin:3px 12px 3px 0}
+.mciemb-filtres{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 10px}
+.mciemb-table td,.mciemb-table th{vertical-align:middle}
+.mciemb-table code{word-break:break-all}
+.mciemb-off td{opacity:.55}
+.mciemb-badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;background:#f0f0f1}
+.mciemb-badge.t-ip{background:#ede9fe;color:#5b21b6}.mciemb-badge.t-email{background:#e0f2fe;color:#075985}.mciemb-badge.t-nom{background:#fef3c7;color:#92400e}.mciemb-badge.t-mot{background:#fce7f3;color:#9d174d}
+.mciemb-pastille{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.mciemb-pastille.on{background:#dcfce7;color:#166534}.mciemb-pastille.off{background:#f0f0f1;color:#646970}
+.mciemb-pastille.a-bloquer,.mciemb-pastille.a-spam{background:#fee2e2;color:#991b1b}.mciemb-pastille.a-silencieux{background:#ffedd5;color:#9a3412}
+.mciemb-pastille.a-test{background:#dbeafe;color:#1e40af}.mciemb-pastille.a-autorise{background:#dcfce7;color:#166534}
+.mciemb-rouge{color:#b32d2e!important}
+.mciemb-act{white-space:nowrap}
+.mciemb-lot{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mciemb-pages{margin-left:auto;display:inline-flex;gap:4px;flex-wrap:wrap}
+.mciemb-qb{display:inline-flex;gap:4px;margin-left:6px}.mciemb-qb a{text-decoration:none;opacity:.5}.mciemb-qb a:hover,.mciemb-qb a:focus{opacity:1}
+.mciemb-detail dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px}.mciemb-detail dt{font-weight:600}.mciemb-detail dd{margin:0;word-break:break-word}
+.mciemb-verdict{font-size:15px;font-weight:600;padding:12px 14px;border-radius:8px}
+.mciemb-verdict.vert{background:#dcfce7;color:#166534}.mciemb-verdict.rouge{background:#fee2e2;color:#991b1b}.mciemb-verdict.gris{background:#f0f0f1}
+.mciemb-cb{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px}.mciemb-cb input{margin-top:2px}
+.mciemb-cb small{display:block;color:#646970}.mciemb-cb.inline{display:inline-flex;margin-right:14px}
+.mciemb-reglages details{margin:0 0 10px}
+.mciemb-code{background:#1d2327;color:#f0f0f1;padding:12px;border-radius:8px;overflow:auto;font-size:12px}
+.mciemb-aide{max-width:1000px}.mciemb-aide h2{margin-top:18px}
+.mciemb-i{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#dcdcde;color:#1d2327;font-size:11px;font-weight:700;cursor:help;position:relative;vertical-align:middle}
+.mciemb-i:hover::after,.mciemb-i:focus::after{content:attr(data-tip);position:absolute;left:20px;top:-4px;z-index:20;width:280px;background:#1d2327;color:#fff;font-weight:400;padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.4}
+.mciemb-w p{margin:6px 0}
+@media (max-width:782px){.mciemb-g2{grid-template-columns:1fr}.mciemb-barres li{grid-template-columns:1fr auto}.mciemb-barres .b{display:none}}
