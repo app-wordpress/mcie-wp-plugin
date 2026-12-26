@@ -17,10 +17,16 @@ function mcie_gh_nouveautes( $html ) {
 		return $html;
 	}
 	if ( is_front_page() ) {
+		// Le thème met des espaces insécables dans ces deux lignes.
+		$e    = '(?:\s|\x{00A0}|\x{202F}|&nbsp;|&#160;)+';
+		$neuf = preg_replace(
+			array( '~<b>9</b><span>espaces' . $e . '\(4' . $e . 'SIO,' . $e . '5' . $e . 'Bachelor\)</span>~u', '~<b>45</b><span>projets,' . $e . '5' . $e . 'par' . $e . 'espace</span>~u' ),
+			array( '<b>19</b><span>espaces (4 SIO, 5 Bachelor, 10 Master)</span>', '<b>95</b><span>projets, 5 par espace</span>' ),
+			$html
+		);
+		$html = is_string( $neuf ) ? $neuf : $html;
 		$html = str_replace(
 			array(
-				'<b>9</b><span>espaces (4 SIO, 5 Bachelor)</span>',
-				'<b>45</b><span>projets, 5 par espace</span>',
 				'<b>180</b><span>sous-projets</span>',
 				'<b>360</b><span>devoirs liés à leur projet</span>',
 				'<b>SIO 1 · SIO 2</b>',
@@ -28,8 +34,6 @@ function mcie_gh_nouveautes( $html ) {
 				'Projet MCIE Mail (serveur mail Debian 13, ISO et dépôt GitHub), playlists « Service informatique V1 » et « Projet PowerShell », CV avec GitHub et chaînes YouTube.',
 			),
 			array(
-				'<b>19</b><span>espaces (4 SIO, 5 Bachelor, 10 Master)</span>',
-				'<b>95</b><span>projets, 5 par espace</span>',
 				'<b>380</b><span>sous-projets</span>',
 				'<b>760</b><span>devoirs liés à leur projet</span>',
 				'<b>SIO · Bachelor · Master</b>',
@@ -47,7 +51,7 @@ function mcie_gh_nouveautes( $html ) {
 		return $html;
 	}
 	// Page « À propos » : ligne GitHub avant la ligne Contact.
-	if ( is_page( 'a-propos' ) && preg_match( '~<li>(?:(?!</li>).)*<b>Contact</b>Dourdan~s', $html, $m, PREG_OFFSET_CAPTURE ) ) {
+	if ( false !== strpos( (string) $_SERVER['REQUEST_URI'], '/aide/a-propos' ) && preg_match( '~<li>(?:(?!</li>).)*<b>Contact</b>\s*Dourdan~s', $html, $m, PREG_OFFSET_CAPTURE ) ) {
 		$ligne = '<li><span class="card-ico">' . mcie_gh_icone() . '</span><span><b>GitHub</b><a href="https://github.com/app-wordpress" target="_blank" rel="noopener">Extensions WordPress</a>, <a href="https://github.com/app-debian" target="_blank" rel="noopener">projets pour Debian 13</a> et <a href="' . esc_url( home_url( '/guide-github-complet/' ) ) . '">guide complet</a></span></li>';
 		$html  = substr_replace( $html, $ligne, $m[0][1], 0 );
 	}

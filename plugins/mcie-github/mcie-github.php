@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MCIE GitHub
  * Description:       Ajoute un bouton GitHub dans l'en-tête d'inframcie.fr, connecté ou non, ajuste les boutons voisins, ajoute le lien GitHub en pied de page et dans les contenus qui parlent de GitHub, et crée l'article de présentation.
- * Version:           1.7.0
+ * Version:           1.7.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Serge Martins
